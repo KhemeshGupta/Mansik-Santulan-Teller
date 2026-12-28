@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/predict";
+const API_URL = "https://mansik-santulan-teller.onrender.com";
 
 const OPTIONS = {
   gender: ["Male", "Female"],
