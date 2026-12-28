@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Mental Health Predictor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student Mental Health Predictor</h1>
+    <p>Describe a typical day to get a predicted score.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>About you</legend>
+        <label>Age<input name="age" type="number" min="10" max="100" step="1" required></label>
+        <label>Gender<select name="gender" required></select></label>
+        <label>Country<select name="country" required></select></label>
+        <label>Academic level<select name="academic_level" required></select></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Social media</legend>
+        <label>Most used platform<select name="most_used_platform" required></select></label>
+        <label>Purpose of use<select name="purpose_of_use" required></select></label>
+        <label>Daily usage (hours)<input name="avg_daily_usage_hours" type="number" min="0" max="24" step="any" required></label>
+        <label>Phone unlocks per day<input name="daily_unlocks" type="number" min="0" step="1" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Daily routine</legend>
+        <label>Study hours<input name="study_hours" type="number" min="0" max="24" step="any" required></label>
+        <label>Physical activity (hours)<input name="physical_activity_hours" type="number" min="0" max="24" step="any" required></label>
+        <label>Sleep per night (hours)<input name="sleep_hours_per_night" type="number" min="0" max="24" step="any" required></label>
+        <label>Stress level<select name="stress_level" required></select></label>
+      </fieldset>
+
+      <p id="error" role="alert" hidden></p>
+      <button id="submit">Predict score</button>
+    </form>
+
+    <aside aria-live="polite">
+      <div id="empty">Your predicted score will appear here.</div>
+      <div id="loading" hidden><span class="spinner"></span>Predicting…</div>
+      <div id="result" hidden>
+        <h2>Predicted mental health score</h2>
+        <output id="score"></output>
+        <p>This is a model estimate, not a diagnosis. If you're struggling, talk to a counsellor or someone you trust.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
